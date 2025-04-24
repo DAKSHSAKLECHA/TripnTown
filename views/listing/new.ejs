@@ -1,0 +1,89 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row">
+    <div class="col-8 offset-2">
+
+    <br><br>
+    <h1>Create a new listing</h1>
+    <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label">enter title</label>
+            <input name="listing[title]" placeholder="enter title" type="text" class="form-control" required>
+            <div class="valid-feedback">
+                Title looks good!
+            </div>
+ </div> 
+       
+        <div class="mb-3">
+            <label for="description" class="form-label">enter description</label>
+            <textarea name="listing[description]"  placeholder="enter description" cols="20" rows="5" class="form-control" required></textarea>
+            <div class="invalid-feedback">
+                please enter a short description
+            </div>
+        </div> 
+
+        <div class="mb-3">
+            <label for="category" class="form-label">select category</label>
+
+            <select name="listing[category]" id="category">
+                <option value="Mountain">mountain</option>
+                <option value="Arctic">arctic</option>
+                <option value="Farms">farms</option>
+                <option value="Lakes">lakes</option>
+                <option value="Castles">castles</option>
+                <option value="Camping">camping</option>
+                <option value="Hotels">hotels</option>
+                <option value="Historical monument">Historical monument</option>
+                <option value="Cities">cities</option>
+            </select>
+            <div class="invalid-feedback">
+                please select a category from the list
+            </div>
+        </div> 
+
+
+    
+<!-- <div class="mb-3">
+    <label for="image" class="form-label">enter image url/link</label>
+    <input name="listing[image]" placeholder="enter image url/link" type="text" class="form-control">
+</div>  -->
+<div class="mb-3">
+    <label for="image" class="form-label">upload listing image</label>
+    <input name="listing[image]"  type="file" class="form-control" required>
+</div> 
+
+<div class="row">
+     <div class="mb-3 col-md-4">
+        <label for="price" class="form-label">enter price</label>
+        <input name="listing[price]" placeholder="2000"  class="form-control" required > 
+        <div class="invalid-feedback">
+            please enter valid price!
+        </div>
+    </div> 
+
+    <div class="mb-3 col-md-8">
+        <label for="country" class="form-label">enter country</label>
+        <input name="listing[country]" placeholder="enter country" type="text" class="form-control" required> 
+        <div class="invalid-feedback">
+            please enter the country name!
+        </div>
+       </div> 
+</div>
+      
+
+
+       <div class="mb-3">
+            <label for="loacation" class="form-label">enter location</label>
+            <input name="listing[location]" placeholder="enter location" type="text" class="form-control" required> 
+            <div class="invalid-feedback">
+                location should be valid
+            </div>
+       </div> 
+
+       
+        
+        <button class="btn btn-dark add-btn">Add</button>
+        <br><br>
+    </form>
+
+</div>
+</div>
