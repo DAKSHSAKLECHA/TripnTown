@@ -60,6 +60,12 @@ body{
     width: 100% !important;
     object-fit: cover !important;
 }
+@media (max-width: 576px) {
+    .card-img-top {
+      height: 12rem;
+    }
+  }
+  
 .card-body{
     padding: 0 !important;
 

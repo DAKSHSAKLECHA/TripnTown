@@ -5,6 +5,9 @@
     #filters{
       display: flex;
       flex-wrap: wrap;
+      overflow-x: auto;
+  padding: 1rem 0.5rem;
+  -webkit-overflow-scrolling: touch;
       
     }
     .filter{
@@ -37,47 +40,67 @@
   opacity: 1 !important;
   border-bottom: 2px solid black;
 }
-
+@media (min-width: 768px) {
+  #filters {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .filter {
+    margin-top: 1rem;
+    margin-right: 2rem;
+  }
+}
+@media (max-width: 576px) {
+  .tax-toggle {
+    margin-top: 1rem;
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+#filters::-webkit-scrollbar {
+  display: none;
+}
   </style>  
 
     <div id="filters" >
-      <div class="filter" <%= category === 'Trending' ?'active-filter' : '' %>"  data-category="Trending">
+      <div class="filter <%= category === 'Trending' ?'active-filter' : '' %>"  data-category="Trending">
         <div><i class="fa-solid fa-fire"></i></div>
        <p>Trending</p>
       </div>
-        <div class="filter"<%= category === 'Hotels' ?'active-filter' : '' %>" data-category="Hotels">
+        <div class="filter <%= category === 'Hotels' ?'active-filter' : '' %>" data-category="Hotels">
           <div><i class="fa-solid fa-bed"></i></div>
          <p>Hotels</p>
         </div>
-        <div class="filter"<%= category === 'Cities' ?'active-filter' : '' %>" data-category="Cities">
+        <div class="filter<%= category === 'Cities' ?'active-filter' : '' %>" data-category="Cities">
           <div><i class="fa-solid fa-mountain-city"></i></div>
          <p>Cities</p>
         </div>
-        <div class="filter"<%= category === 'Mountains' ?'active-filter' : '' %>" data-category="Mountains">
+        <div class="filter<%= category === 'Mountains' ?'active-filter' : '' %>" data-category="Mountains">
           <div><i class="fa-solid fa-mountain"></i></div>
          <p>Mountains</p>
         </div>
-        <div class="filter"<%= category === 'Castles' ?'active-filter' : '' %>" data-category="Castles">
+        <div class="filter<%= category === 'Castles' ?'active-filter' : '' %>" data-category="Castles">
           <div><i class="fa-solid fa-chess-rook"></i></div>
          <p>Castles</p>
         </div>
-        <div class="filter"<%= category === 'Arctic' ?'active-filter' : '' %>" data-category="Arctic">
+        <div class="filter<%= category === 'Arctic' ?'active-filter' : '' %>" data-category="Arctic">
           <div><i class="fa-solid fa-person-swimming"></i></div>
          <p>Arctic</p>
         </div>
-        <div class="filter"<%= category === 'Camping' ?'active-filter' : '' %>" data-category="Camping">
+        <div class="filter<%= category === 'Camping' ?'active-filter' : '' %>" data-category="Camping">
           <div><i class="fa-solid fa-campground"></i></div>
          <p>Camping</p>
         </div>
-        <div class="filter" <%= category === 'Farms' ?'active-filter' : '' %>" data-category="Farms">
+        <div class="filter <%= category === 'Farms' ?'active-filter' : '' %>" data-category="Farms">
           <div><i class="fa-solid fa-wheat-awn"></i></div>
          <p>Farms</p>
         </div>
-        <div class="filter" <%= category === 'Historical monument' ?'active-filter' : '' %>" data-category="Historical monument">
+        <div class="filter <%= category === 'Historical monument' ?'active-filter' : '' %>" data-category="Historical monument">
           <div><i class="fa-solid fa-monument"></i></div>
          <p>Historical monument</p>
         </div>
-        <div class="filter"<%= category === 'Lakes' ?'active-filter' : '' %>" data-category="Lakes">
+        <div class="filter<%= category === 'Lakes' ?'active-filter' : '' %>" data-category="Lakes">
           <div><i class="fa-solid fa-water"></i></div>
          <p>Lakes</p>
         </div>
@@ -91,7 +114,7 @@
         </div>
     </div>
 
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 mt-3">
         <%  for(let listing of allListings) {  %> 
             <a href="/listings/<%=listing._id %>" class="listing-link">
             <div class="card col listing-card">
