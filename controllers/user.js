@@ -11,7 +11,7 @@ module.exports.signup=async(req,res)=>{
             if(err){
                return next(err);
             }
-        req.flash("success","welcome to TrueTravels!");
+        req.flash("success","welcome to TripnTown!");
         res.redirect("/listings");
         });
         
@@ -33,7 +33,7 @@ module.exports.renderLoginForm=(req,res)=>{
 
 //login
 module.exports.login= async(req,res)=>{
-    req.flash("success","welcome back to TrueTravels!");
+    req.flash("success","welcome back to TripnTown!");
     let redirectUrl=res.locals.redirectUrl||"/listings";
     res.redirect(redirectUrl);
 }
